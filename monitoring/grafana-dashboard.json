@@ -1,0 +1,32 @@
+{
+  "title": "edgesense",
+  "timezone": "browser",
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latest reading per node/sensor",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "edgesense_reading",
+          "legendFormat": "{{node_id}} / {{sensor}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Reading over time",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "edgesense_reading",
+          "legendFormat": "{{node_id}} / {{sensor}}"
+        }
+      ]
+    }
+  ]
+}
