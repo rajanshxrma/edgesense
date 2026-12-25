@@ -4,9 +4,9 @@
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Board](https://img.shields.io/badge/board-ESP32-orange)
 
-A hardware-in-the-loop telemetry pipeline: real ESP32 firmware reads a physical sensor and
-publishes over MQTT, a FastAPI service ingests and validates every reading, a small threshold
-engine watches for anything out of range, and Grafana shows it live. Not a simulation stapled
+A sensor telemetry pipeline: ESP32 firmware for a DHT22 publishes over MQTT, a FastAPI
+service ingests and validates every reading, a small threshold engine logs anything out of
+range, and Grafana shows each sensor live. Not a simulation stapled
 onto a demo - the firmware is a real Arduino sketch meant to run on real hardware, and the
 service side is built to keep working whether the data is coming from one board on a desk or
 a handful of them scattered around a room.
@@ -19,7 +19,7 @@ the hard part is everything downstream: getting a reading off a flaky sensor wit
 the ingestion path, deciding what "out of range" means and alerting on it without either
 spamming or staying silent, and giving a human a dashboard that reflects what a real device is
 doing right now, not what it was doing five minutes ago. That's the gap this project closes -
-the embedded side is honest (real firmware, real MQTT, real wiring), and the service side is
+the embedded side is honest (real firmware, real MQTT), and the service side is
 built the way a telemetry pipeline that mattered would actually be built.
 
 ## Architecture
@@ -81,6 +81,6 @@ ruff check src test
 
 ## Status
 
-Early - the core pipeline (firmware -> MQTT -> ingestion -> alerting -> Grafana) is real and
-runs end to end. Next: a real time-series backend once there's more than a couple of nodes to
+Early - the core pipeline (firmware -> MQTT -> ingestion -> threshold check -> Grafana) is all
+here, and the simulator can stand in for the board. Next: a real time-series backend once there's more than a couple of nodes to
 track, and a second sensor type beyond the DHT22 to prove the schema actually generalizes.
