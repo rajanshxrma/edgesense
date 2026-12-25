@@ -1,7 +1,7 @@
 [project]
 name = "edgesense"
 version = "0.1.0"
-description = "Hardware-in-the-loop telemetry pipeline: real ESP32 firmware streaming sensor data over MQTT into a FastAPI ingestion service, with threshold alerting and a live Grafana dashboard."
+description = "Sensor telemetry pipeline: ESP32 firmware streaming sensor data over MQTT into a FastAPI ingestion service, with a threshold check and a live Grafana dashboard."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
