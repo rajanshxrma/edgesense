@@ -84,3 +84,5 @@ ruff check src test
 Early - the core pipeline (firmware -> MQTT -> ingestion -> threshold check -> Grafana) is all
 here, and the simulator can stand in for the board. Next: a real time-series backend once there's more than a couple of nodes to
 track, and a second sensor type beyond the DHT22 to prove the schema actually generalizes.
+
+If you found this useful, consider starring the repo. It helps other people find it.
